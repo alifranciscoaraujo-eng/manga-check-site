@@ -4,7 +4,7 @@ import clsx from 'clsx'
 import { useAuth } from '../../hooks/useAuth'
 
 const itemsGestor = [
-  { label: 'Painel', href: '/', icon: BarChart2 },
+  { label: 'Painel', href: '/app', icon: BarChart2 },
   { label: 'Checklists', href: '/meus-checklists', icon: ListChecks },
   { label: 'NCs', href: '/nao-conformidades', icon: AlertTriangle },
   { label: 'Cadastros', href: '/cadastros', icon: Building2 },
@@ -21,7 +21,7 @@ export default function BottomNav() {
   return (
     <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 flex">
       {items.map((item) => {
-        const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+        const active = pathname === item.href || (item.href !== '/app' && pathname.startsWith(item.href))
         return (
           <NavLink
             key={item.href}

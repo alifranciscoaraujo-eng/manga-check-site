@@ -12,7 +12,7 @@ const navGestor = [
   {
     section: '',
     items: [
-      { label: 'Painel Executivo', href: '/', icon: BarChart2 },
+      { label: 'Painel Executivo', href: '/app', icon: BarChart2 },
     ],
   },
   {
@@ -116,7 +116,7 @@ export default function Sidebar() {
 interface NavItem { label: string; href: string; icon: React.ElementType }
 
 function SidebarItem({ item, currentPath, onNavigate }: { item: NavItem; currentPath: string; onNavigate: () => void }) {
-  const isActive = item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href)
+  const isActive = currentPath === item.href || (item.href !== '/app' && currentPath.startsWith(item.href))
   return (
     <NavLink
       to={item.href}
